@@ -120,6 +120,23 @@ main{position:relative}
 /* experience */
 .job{display:grid;grid-template-columns:200px 1fr;gap:24px;padding:32px 0;border-top:1px solid rgba(244,239,232,.18);position:relative}
 .job:last-child{border-bottom:1px solid rgba(244,239,232,.18)}
+.lg{flex:none;width:56px;height:56px;border-radius:14px;background:#fff;object-fit:contain;padding:4px;box-shadow:0 2px 0 rgba(0,0,0,.15);transition:transform .3s}
+.job:hover .lg{transform:rotate(-4deg) scale(1.05)}
+.lg.mono{display:grid;place-items:center;background:var(--accent);color:var(--paper);font-family:var(--f-display);font-weight:800;font-size:11px;letter-spacing:.02em;padding:0}
+.lg--sm{width:40px;height:40px;border-radius:10px;box-shadow:none;border:1px solid rgba(32,30,31,.15)}
+.lg--xs{width:30px;height:30px;border-radius:8px;padding:2px;box-shadow:none;border:1px solid rgba(32,30,31,.15)}
+.job__head{display:flex;align-items:center;gap:16px}
+.edu__what{display:flex;align-items:center;gap:14px}
+.lists li.has-logo{display:flex;align-items:center;gap:12px;padding-left:0}
+.lists li.has-logo::before{display:none}
+.strip{background:var(--paper);color:var(--ink);padding:10px 0 70px;overflow:hidden}
+.strip p{text-align:center;font-family:var(--f-display);font-weight:600;font-size:15px;color:var(--ink-2);margin-bottom:22px}
+.strip__track{display:flex;width:max-content;animation:marquee 32s linear infinite}
+.strip:hover .strip__track{animation-play-state:paused}
+.strip__set{display:flex;gap:28px;padding-right:28px;align-items:center}
+.strip__set img,.strip__mono{width:72px;height:72px;border-radius:18px;background:#fff;object-fit:contain;padding:6px;box-shadow:0 3px 0 rgba(0,0,0,.12)}
+.strip__mono{display:grid;place-items:center;background:var(--accent);color:var(--paper);font-weight:800;font-size:13px}
+@keyframes marquee{to{transform:translateX(-50%)}}
 .job__when{font-family:var(--f-mono);font-size:14px;color:var(--muted);padding-top:8px}
 .job h3{font-family:var(--f-display);font-weight:600;font-size:clamp(22px,2.4vw,30px);letter-spacing:-.02em;line-height:1.15}
 .job h3 small{font-family:var(--f-serif);font-style:italic;font-weight:400;color:var(--pink);font-size:.95em}
@@ -263,13 +280,13 @@ const CV = {
     ],
   },
   experience: [
-    { when: "Nov 2026", title: "Representative, Oman Science Festival 2026", org: "OMBS Group, SQU",
+    { when: "Nov 2026", title: "Representative, Oman Science Festival 2026", org: "OMBS Group, SQU", logo: "ombs",
       points: [
         "Represented the Operations Management and Business Statistics (OMBS) Group at the Energy and Sustainable Technologies Corner.",
         "Engaged visitors, especially students and young learners, and introduced them to energy and sustainability in Oman, including renewable energy and green hydrogen.",
         "Received a certificate of appreciation from the OMBS Group for contributing to the festival.",
       ] },
-    { when: "Jun — Aug 2026", title: "Information Technology Intern", org: "MOCIIP",
+    { when: "Jun — Aug 2026", title: "Information Technology Intern", org: "MOCIIP", mono: "MOCIIP",
       points: [
         "Rotated across Technical Support, Networks, Database and Applications, with end-to-end exposure to the ministry's IT operations.",
         "Ran SQL queries and commands on live databases supporting the Oman Business Platform using Oracle SQL Developer.",
@@ -278,20 +295,20 @@ const CV = {
         "Completed an urgent software update for the finance department under time pressure, with minimal disruption.",
         "Installed and updated antivirus software across ministry devices, and toured the old and new data centers.",
       ] },
-    { when: "Sep 2024 — Sep 2025", title: "Major Representative", org: "Majors Fair, SQU",
+    { when: "Sep 2024 — Sep 2025", title: "Major Representative", org: "Majors Fair, SQU", logo: "squ",
       points: [
         "Represented the Operations Management major and presented the program to prospective students.",
         "Organised student events for 200+ attendees: scheduling, setup, registration and material distribution.",
         "Resolved on-site issues to keep events on schedule.",
       ] },
-    { when: "Sep 2024 — Sep 2025", title: "Planning & Implementation Committee", org: "OMBS Group, SQU",
+    { when: "Sep 2024 — Sep 2025", title: "Planning & Implementation Committee", org: "OMBS Group, SQU", logo: "ombs",
       points: [
         "Planned community events, assigned volunteer roles, tracked tasks and met deadlines.",
         "Applied scheduling, capacity planning and process flow to improve event execution.",
         "Promoted events with faculty and student groups to increase participation across departments.",
         "Prepared presentations and event summaries on outcomes and lessons learned.",
       ] },
-    { when: "Nov 2023 — Dec 2024", title: "Participant, Company Program", org: "Injaz Oman",
+    { when: "Nov 2023 — Dec 2024", title: "Participant, Company Program", org: "Injaz Oman", logo: "injaz",
       points: ["Business program and competition that built teamwork, creative problem-solving and critical thinking."] },
   ],
   projects: [
@@ -308,21 +325,21 @@ const CV = {
     "Languages":           ["Arabic · full professional", "English · full professional"],
   },
   education: [
-    { what: "B.Sc. Operations Management, Minor in Information Systems", where: "Sultan Qaboos University", when: "2022 — present" },
+    { what: "B.Sc. Operations Management, Minor in Information Systems", where: "Sultan Qaboos University", when: "2022 — present", logo: "squ" },
     { what: "Relevant coursework", where: "Operations · Inventory · Purchasing · Service Operations · Database Management", when: "" },
   ],
   doingTitle: "Things I'm into",
   doing: ["operations, logistics & supply chain", "project management", "technology in operations", "volunteering", "professional writing", "continuous learning"],
   doneTitle: "Certificates",
   done:  [
-    "Oracle Academy: Database Foundations · Jan 2026",
-    "Business Analysis & Process Management · Coursera · Sep 2026",
-    "Project Management: Creating the WBS · Coursera · Sep 2026",
-    "Certificate of Appreciation, Oman Science Festival · OMBS Group · Nov 2026",
-    "Sustainable Aviation · INJAZ Al-Arab / JA MENA · Feb 2025",
-    "Project Management · Injaz Oman · Dec 2023",
-    "Majors Fair Member Participation · SQU",
-    "Leadership, Teamwork & Multiple Intelligence Skills · National Youth Program for Skills Development · Jul 2020",
+    { t: "Oracle Academy: Database Foundations · Jan 2026", logo: "oracle" },
+    { t: "Business Analysis & Process Management · Coursera · Sep 2026", logo: "coursera" },
+    { t: "Project Management: Creating the WBS · Coursera · Sep 2026", logo: "coursera" },
+    { t: "Certificate of Appreciation, Oman Science Festival · OMBS Group · Nov 2026", logo: "ombs" },
+    { t: "Sustainable Aviation · INJAZ Al-Arab / JA MENA · Feb 2025", logo: "injazarab" },
+    { t: "Project Management · Injaz Oman · Dec 2023", logo: "injaz" },
+    { t: "Majors Fair Member Participation · SQU", logo: "squ" },
+    { t: "Leadership, Teamwork & Multiple Intelligence Skills · National Youth Program for Skills Development · Jul 2020", logo: "nyp" },
   ],
   signoff: "This file covers just a small part of who I am and what I'm capable of :)",
 };
@@ -340,15 +357,17 @@ $("#metaR").innerHTML = `<b>${esc(CV.location)}</b><span>Updated ${esc(CV.update
 $("#quote").innerHTML = CV.quote.map(q => `<p>${esc(q)}</p>`).join("");
 if (CV.cvFile) $("#dl").href = CV.cvFile, $("#dl").textContent = innerWidth < 620 ? "cv ↓" : "download cv"; else $("#dl").href = "#contact", $("#dl").removeAttribute("download"), $("#dl").textContent = "say hi";
 
+const logo = (o, cls) => o.logo ? `<img class="${cls}" src="logos/${o.logo}.png" alt="" loading="lazy" width="64" height="64">` : o.mono ? `<span class="${cls} mono">${esc(o.mono)}</span>` : "";
 const h2 = (t) => `<h2 class="h2 rv split">${esc(t)}</h2>`;
 const sections = [
   ["about", "About", `<section class="sec sec--paper" id="about"><div class="wrap">${h2("What this file is")}
     <div class="cols"><p class="lede rv">${CV.about.lede}</p>
     <div class="body rv">${CV.about.body.map(p => `<p>${esc(p)}</p>`).join("")}
     <div class="stats">${CV.about.stats.map(s => `<div class="stat"><b data-count="${esc(s.n)}">${esc(s.n)}</b><span>${esc(s.l)}</span></div>`).join("")}</div></div></div></div></section>`],
+  ["", "", `<section class="strip" aria-label="Organisations I've worked and learned with"><p>Organisations I've worked &amp; learned with</p><div class="strip__track">${[0,1].map(k => `<div class="strip__set" ${k ? 'aria-hidden="true"' : ""}>${["squ","ombs","oracle","coursera","injaz","injazarab","nyp"].map(l => `<img src="logos/${l}.png" alt="" width="72" height="72">`).join("")}<span class="strip__mono">MOCIIP</span></div>`).join("")}</div></section>`],
   ["experience", "My experience", `<section class="sec" id="experience">${h2("My experience")}
     <div>${CV.experience.map(j => `<article class="job rv"><p class="job__when">${esc(j.when)}</p><div>
-      <h3>${esc(j.title)} <small>at ${esc(j.org)}</small></h3><ul>${j.points.map(p => `<li>${esc(p)}</li>`).join("")}</ul></div></article>`).join("")}</div></section>`],
+      <div class="job__head">${logo(j, "lg")}<h3>${esc(j.title)} <small>at ${esc(j.org)}</small></h3></div><ul>${j.points.map(p => `<li>${esc(p)}</li>`).join("")}</ul></div></article>`).join("")}</div></section>`],
   ["projects", "Case files", `<section class="sec" id="projects">${h2("Case files")}
     <div class="cards">${CV.projects.map((p, i) => `<${p.url ? "a" : "div"} class="card rv" ${p.url ? `href="${esc(p.url)}" target="_blank" rel="noopener"` : ""}>
       <div class="card__file"><span>${String(i + 1).padStart(2, "0")}_${esc(p.name.toLowerCase().replace(/\s+/g, "-"))}.cv</span><span>${esc(p.year)}</span></div>
@@ -357,16 +376,16 @@ const sections = [
   ["skills", "What I bring", `<section class="sec sec--blue" id="skills"><div class="wrap">${h2("What I bring to the table")}
     <div class="skills">${Object.entries(CV.skills).map(([k, v]) => `<div class="rv"><h3>${esc(k)}</h3>${v.map(s => `<span class="tag">${esc(s)}</span>`).join("")}</div>`).join("")}</div></div></section>`],
   ["education", "Education", `<section class="sec sec--paper" id="education"><div class="wrap">${h2("Where I learned")}
-    <div class="edu">${CV.education.map(e => `<div class="row rv"><b>${esc(e.what)}</b><span>${esc(e.where)}${e.when ? " · " + esc(e.when) : ""}</span></div>`).join("")}</div>
+    <div class="edu">${CV.education.map(e => `<div class="row rv"><b class="edu__what">${logo(e, "lg lg--sm")}${esc(e.what)}</b><span>${esc(e.where)}${e.when ? " · " + esc(e.when) : ""}</span></div>`).join("")}</div>
     <div class="lists"><div class="rv"><h3>${esc(CV.doingTitle)}</h3><ul>${CV.doing.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>
-    <div class="rv done"><h3>${esc(CV.doneTitle)}</h3><ul>${CV.done.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div></div></div></section>`],
+    <div class="rv done"><h3>${esc(CV.doneTitle)}</h3><ul>${CV.done.map(x => `<li class="has-logo">${logo(x, "lg lg--xs")}<span>${esc(x.t)}</span></li>`).join("")}</ul></div></div></div></section>`],
   ["contact", "Contact", `<section class="contact" id="contact"><p class="rv" style="font-family:var(--f-mono);color:var(--muted);margin-bottom:24px">Let's make something</p>
     <a class="big rv" href="mailto:${esc(CV.email)}">say <em>hello</em>.</a>
     <div class="links rv"><a class="pill" href="mailto:${esc(CV.email)}">${esc(CV.email)}</a>${CV.links.map(l => `<a class="pill" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join("")}</div>
     <p class="sign rv">${esc(CV.signoff)}<br>— ${esc(CV.name.split(" ")[0].toLowerCase())}.</p></section>`],
 ];
 $("#main").innerHTML = sections.map(s => s[2]).join("");
-$("#indexList").innerHTML = sections.map(([id, label], i) => `<li><a href="#${id}">${esc(label)}<span>0${i + 1}</span></a></li>`).join("");
+$("#indexList").innerHTML = sections.filter(x => x[0]).map(([id, label], i) => `<li><a href="#${id}">${esc(label)}<span>0${i + 1}</span></a></li>`).join("");
 
 /* split headings into words for the reveal */
 document.querySelectorAll(".split").forEach(el => {
@@ -391,7 +410,7 @@ document.querySelectorAll("[data-count]").forEach(el => co.observe(el));
 /* breadcrumb + progress */
 const crumb = $("#crumb"), bar = $(".progress");
 const so = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { crumb.style.opacity = 0; setTimeout(() => { crumb.textContent = e.target.id === "top" ? "~/" : e.target.id[0].toUpperCase() + e.target.id.slice(1); crumb.style.opacity = 1; }, 200); } }), { rootMargin: "-45% 0px -45% 0px" });
-document.querySelectorAll("#top, main section").forEach(s => so.observe(s));
+document.querySelectorAll("#top, main section[id]").forEach(s => so.observe(s));
 addEventListener("scroll", () => { const h = document.documentElement; bar.style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100 + "%"; }, { passive: true });
 
 /* hero parallax: the set lifts away as you scroll */
