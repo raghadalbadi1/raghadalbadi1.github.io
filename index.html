@@ -134,7 +134,9 @@ main{position:relative}
 .strip__track{display:flex;width:max-content;animation:marquee 32s linear infinite}
 .strip:hover .strip__track{animation-play-state:paused}
 .strip__set{display:flex;gap:28px;padding-right:28px;align-items:center}
-.strip__set img,.strip__mono{width:72px;height:72px;border-radius:18px;background:#fff;object-fit:contain;padding:6px;box-shadow:0 3px 0 rgba(0,0,0,.12)}
+.strip__set img,.strip__set img.strip__wide{width:auto;padding:4px 10px}
+.strip__mono{width:72px;height:72px;border-radius:18px;background:#fff;object-fit:contain;padding:6px;box-shadow:0 3px 0 rgba(0,0,0,.12)}
+.strip__set img.strip__wide{width:auto;padding:4px 10px}
 .strip__mono{display:grid;place-items:center;background:var(--accent);color:var(--paper);font-weight:800;font-size:13px}
 @keyframes marquee{to{transform:translateX(-50%)}}
 .job__when{font-family:var(--f-mono);font-size:14px;color:var(--muted);padding-top:8px}
@@ -286,7 +288,7 @@ const CV = {
         "Engaged visitors, especially students and young learners, and introduced them to energy and sustainability in Oman, including renewable energy and green hydrogen.",
         "Received a certificate of appreciation from the OMBS Group for contributing to the festival.",
       ] },
-    { when: "Jun — Aug 2026", title: "Information Technology Intern", org: "MOCIIP", mono: "MOCIIP",
+    { when: "Jun — Aug 2026", title: "Information Technology Intern", org: "MOCIIP", logo: "mociip",
       points: [
         "Rotated across Technical Support, Networks, Database and Applications, with end-to-end exposure to the ministry's IT operations.",
         "Ran SQL queries and commands on live databases supporting the Oman Business Platform using Oracle SQL Developer.",
@@ -364,7 +366,7 @@ const sections = [
     <div class="cols"><p class="lede rv">${CV.about.lede}</p>
     <div class="body rv">${CV.about.body.map(p => `<p>${esc(p)}</p>`).join("")}
     <div class="stats">${CV.about.stats.map(s => `<div class="stat"><b data-count="${esc(s.n)}">${esc(s.n)}</b><span>${esc(s.l)}</span></div>`).join("")}</div></div></div></div></section>`],
-  ["", "", `<section class="strip" aria-label="Organisations I've worked and learned with"><p>Organisations I've worked &amp; learned with</p><div class="strip__track">${[0,1].map(k => `<div class="strip__set" ${k ? 'aria-hidden="true"' : ""}>${["squ","ombs","oracle","coursera","injaz","injazarab","nyp"].map(l => `<img src="logos/${l}.png" alt="" width="72" height="72">`).join("")}<span class="strip__mono">MOCIIP</span></div>`).join("")}</div></section>`],
+  ["", "", `<section class="strip" aria-label="Organisations I've worked and learned with"><p>Organisations I've worked &amp; learned with</p><div class="strip__track">${[0,1].map(k => `<div class="strip__set" ${k ? 'aria-hidden="true"' : ""}>${["squ","ombs","oracle","coursera","injaz","injazarab","nyp"].map(l => `<img src="logos/${l}.png" alt="" width="72" height="72">`).join("")}<img class="strip__wide" src="logos/mociip-wide.png" alt="" width="332" height="72"></div>`).join("")}</div></section>`],
   ["experience", "My experience", `<section class="sec" id="experience">${h2("My experience")}
     <div>${CV.experience.map(j => `<article class="job rv"><p class="job__when">${esc(j.when)}</p><div>
       <div class="job__head">${logo(j, "lg")}<h3>${esc(j.title)} <small>at ${esc(j.org)}</small></h3></div><ul>${j.points.map(p => `<li>${esc(p)}</li>`).join("")}</ul></div></article>`).join("")}</div></section>`],
