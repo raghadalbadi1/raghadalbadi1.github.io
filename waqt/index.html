@@ -288,11 +288,11 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 
 <header class="hud">
   <div>
-    <a class="pill" href="../">← Raghad.cv</a>
-    <span class="pill crumb" id="crumb">Waqt</span>
+    <a class="pill" href="#top">Waqt.app <i class="dot"></i></a>
+    <span class="pill crumb" id="crumb">Break the Scroll</span>
   </div>
   <div>
-    <a class="pill" href="#watch">watch <i class="dot"></i></a>
+    <a class="pill" href="#watch">watch ▶</a>
   </div>
 </header>
 
@@ -494,7 +494,6 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
     <p class="big rv">Less scrolling.<br><em>More focus.</em></p>
     <p class="sub rv">Break the Scroll · Make every minute count.</p>
     <div class="links rv">
-      <a class="pill" href="../">← Back to Raghad.cv</a>
       <a class="pill" href="mailto:raghadalbadi1@gmail.com">raghadalbadi1@gmail.com</a>
       <a class="pill" href="https://linkedin.com/in/raghadalbadi" target="_blank" rel="noopener">linkedin ↗</a>
     </div>
@@ -517,8 +516,8 @@ document.querySelectorAll(".rv").forEach((el, i) => { el.style.transitionDelay =
 
 /* top bar label + progress */
 const crumb = $("#crumb"), bar = $(".progress");
-const names = { top: "Waqt", problem: "The problem", watch: "The explainer", how: "How it works", hr: "For HR", end: "Waqt" };
-const so = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { crumb.style.opacity = 0; setTimeout(() => { crumb.textContent = names[e.target.id] || "Waqt"; crumb.style.opacity = 1; }, 200); } }), { rootMargin: "-45% 0px -45% 0px" });
+const names = { top: "Break the Scroll", problem: "The problem", watch: "The explainer", how: "How it works", hr: "For HR", end: "Less scrolling. More focus." };
+const so = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { crumb.style.opacity = 0; setTimeout(() => { crumb.textContent = names[e.target.id] || "Break the Scroll"; crumb.style.opacity = 1; }, 200); } }), { rootMargin: "-45% 0px -45% 0px" });
 document.querySelectorAll("#top, main section[id]").forEach(s => so.observe(s));
 
 /* the problem: scrolling makes the minutes disappear */
